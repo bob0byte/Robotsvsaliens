@@ -51,6 +51,17 @@ Read all of this before touching the game. It holds what the two owners asked fo
 - **3.5:** many more weapons.
 - **3.6:** much more addictive play: for example daily rewards, missions, combos, levels, unlocks, streaks, achievements.
 
+## Windows app (.exe): ordered by the owner
+The game is for **all devices**, so make a Windows `.exe` as well as the Android app. Nothing of it exists yet.
+- Same game files for every device: never split the code into a phone version and a PC version. Wrap them with Electron or Tauri.
+- One file a player can double-click, with the game's name and icon, full screen (F11 or a setting to leave it).
+- Mouse and keyboard, Xbox and PS5 controllers must all work; hide the touch buttons when there is no touch. Check sharpness and menus on a big wide screen.
+- It must update itself from this repository like the Android app: read `version.json`, check the SHA-256 and the signature, unpack, then run. Look at `Updater.java` in the dev kit and do the same checks. Never run an update that fails them.
+- PC and phone players must be able to play online together. Saves stay on each device.
+- Put the `.exe` in this repository's **Releases**, not among the files. Windows may show a "SmartScreen" warning because the app has no paid certificate: tell the owners, do not hide it.
+- Order: get 3.3 running as an `.exe` first, since it is quick to test on their PC, then go on with 3.4. From then on, test every update on both.
+- Other devices later: Mac and Linux can come from the same wrapper. iPhone needs a Mac and a paid Apple developer account, so ask the owners before starting that.
+
 ## How it is built
 - Plain JavaScript and three.js, no build step. The files are inside the newest `game-N.zip`. All scripts share one global scope, so a repeated top-level name breaks the game: always check for duplicates.
 - Later files wrap functions of earlier ones: `{ const f0 = f; f = (...a) => { f0(...a); more(); }; }`. A new file must be added to `index.html` in order.
