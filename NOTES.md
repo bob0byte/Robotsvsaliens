@@ -47,7 +47,8 @@ Read all of this before touching the game. It holds what the two owners asked fo
 
 ## Status
 - Done: everything up to 3.3 (look screen, `skin.js`).
-- **3.4 next:** better graphics for the ship interior (the cabin, and the trap hall whose floor looks flat and pale), all enemies, bosses and stages, and update the graphics settings to match.
+- **Next:** the Windows `.exe`, then the speed plan (both below).
+- **3.4:** better graphics for the ship interior (the cabin, and the trap hall whose floor looks flat and pale), all enemies, bosses and stages, and update the graphics settings to match.
 - **3.5:** many more weapons.
 - **3.6:** much more addictive play: for example daily rewards, missions, combos, levels, unlocks, streaks, achievements.
 
@@ -59,8 +60,18 @@ The game is for **all devices**, so make a Windows `.exe` as well as the Android
 - It must update itself from this repository like the Android app: read `version.json`, check the SHA-256 and the signature, unpack, then run. Look at `Updater.java` in the dev kit and do the same checks. Never run an update that fails them.
 - PC and phone players must be able to play online together. Saves stay on each device.
 - Put the `.exe` in this repository's **Releases**, not among the files. Windows may show a "SmartScreen" warning because the app has no paid certificate: tell the owners, do not hide it.
-- Order: get 3.3 running as an `.exe` first, since it is quick to test on their PC, then go on with 3.4. From then on, test every update on both.
+- Get 3.3 running as an `.exe` first, since it is quick to test on their PC, then follow the speed plan below. From then on, test every update on both.
 - Other devices later: Mac and Linux can come from the same wrapper. iPhone needs a Mac and a paid Apple developer account, so ask the owners before starting that.
+
+## Speed plan: approved by the owner, do it before 3.4
+**Order of work: Windows `.exe` -> test menu and cleanup -> 3.4 -> 3.5 -> 3.6.**
+1. **Safety net first.** One command that runs every check together (start from the tests in the dev kit's `tools/`). It must pass on the untouched game before any cleanup begins.
+2. **Secret test menu.** Jump to any chapter and wave, spawn any boss or enemy, get any gun, coins or upgrade, never die. Hidden from normal players, off online, and it must not touch their real save.
+3. **Clean up the code in small steps.** One file per thing (weapons, enemies, bosses, chapters, online, menus), readable lines, and fold the layers of functions that override each other into one. Run every check after each step and commit it. The game must play exactly the same, and old saves must still load.
+4. **Templates.** A new gun, enemy or boss should be mostly a short list (health, damage, speed, shape, sound, special effect), used by the fight, the shop, drops, online and both languages. Move the old ones over too. This is what makes 3.5 fast.
+5. **One release command** that builds the phone update and the `.exe`, tests them, signs, and sends them to this repository. It must stop if any check fails.
+- Two chats may work at once only after the cleanup, each with its own copy and branch, on different parts, and only if the owners ask for it. One of them does all the releases.
+- The cleanup gives players nothing new, so do not let it drag on, and tell the owners in simple words how far it is.
 
 ## How it is built
 - Plain JavaScript and three.js, no build step. The files are inside the newest `game-N.zip`. All scripts share one global scope, so a repeated top-level name breaks the game: always check for duplicates.
